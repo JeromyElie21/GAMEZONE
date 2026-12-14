@@ -1,0 +1,251 @@
+/* ==============================
+   GAMEZONE - Theme e-sport (CSS)
+   ============================== */
+
+/* ----- Reset ----- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+
+:root{
+  --bg1:#050817;
+  --bg2:#090b1f;
+  --card: rgba(10, 18, 46, 0.72);
+  --card2: rgba(10, 18, 46, 0.88);
+
+  --text:#eaf2ff;
+  --muted:#a8b3d6;
+
+  --primary:#00aaff;
+  --primary2:#7b2cff;
+  --danger:#ff3b6b;
+  --ok:#2ee59d;
+
+  --line: rgba(0, 170, 255, 0.35);
+  --shadow: 0 10px 35px rgba(0, 170, 255, 0.18);
+}
+
+body{
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(0,170,255,.28), transparent 35%),
+    radial-gradient(circle at 85% 40%, rgba(123,44,255,.26), transparent 40%),
+    radial-gradient(circle at 35% 85%, rgba(255,59,107,.16), transparent 45%),
+    linear-gradient(135deg, var(--bg1), var(--bg2));
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* ----- Ambiance gamer (lignes/scan) ----- */
+body::before{
+  content:"";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(transparent 0 49%, rgba(255,255,255,.035) 50%, transparent 51% 100%);
+  background-size: 100% 10px;
+  opacity: .35;
+  z-index: 0;
+}
+
+body > * { position: relative; z-index: 1; }
+
+/* ----- Header / Nav ----- */
+nav{
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  backdrop-filter: blur(10px);
+  background: rgba(2, 6, 23, 0.78);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 0 18px rgba(0,170,255,.18);
+}
+
+nav .wrap{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+nav a{
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 800;
+  letter-spacing: .2px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: .2s ease;
+  background: rgba(255,255,255,0.02);
+}
+
+nav a:hover{
+  border-color: rgba(0,170,255,.55);
+  color: var(--primary);
+  box-shadow: 0 0 20px rgba(0,170,255,.22);
+  transform: translateY(-1px);
+}
+
+/* ----- Layout cards ----- */
+.container{
+  max-width: 1100px;
+  margin: 28px auto;
+  padding: 0 18px;
+}
+
+.card{
+  background: var(--card);
+  border: 1px solid rgba(0,170,255,.22);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.card .head{
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(0,170,255,.22);
+  background: linear-gradient(90deg, rgba(0,170,255,.14), rgba(123,44,255,.12));
+}
+
+.card .head h1, .card .head h2{
+  font-size: 20px;
+  letter-spacing: .4px;
+}
+
+.card .body{
+  padding: 20px;
+}
+
+/* ----- Form ----- */
+form{
+  width: min(520px, 100%);
+  margin: 20px auto 10px;
+}
+
+label{
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--muted);
+  display: block;
+  margin: 12px 0 6px;
+}
+
+input, select{
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.08);
+  background: rgba(7, 13, 34, .8);
+  color: var(--text);
+  outline: none;
+  transition: .2s ease;
+  box-shadow: inset 0 0 0 1px rgba(0,170,255,.08);
+}
+
+input:focus, select:focus{
+  border-color: rgba(0,170,255,.7);
+  box-shadow:
+    0 0 0 4px rgba(0,170,255,.15),
+    inset 0 0 0 1px rgba(0,170,255,.25);
+}
+
+input::placeholder{ color: rgba(168,179,214,.6); }
+
+.btn{
+  margin-top: 18px;
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  padding: 13px 16px;
+  border-radius: 12px;
+  font-weight: 900;
+  letter-spacing: .4px;
+  color: #061018;
+  background: linear-gradient(90deg, var(--primary), var(--primary2));
+  box-shadow:
+    0 10px 25px rgba(0,170,255,.22),
+    0 0 22px rgba(123,44,255,.18);
+  transition: .2s ease;
+}
+
+.btn:hover{
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+.btn:active{
+  transform: translateY(0);
+}
+
+/* ----- Buttons links (optional) ----- */
+a.primary-link{
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--text);
+  border: 1px solid rgba(0,170,255,.35);
+  background: rgba(0,170,255,.08);
+  font-weight: 800;
+}
+a.primary-link:hover{
+  border-color: rgba(0,170,255,.65);
+  box-shadow: 0 0 20px rgba(0,170,255,.18);
+  color: var(--primary);
+}
+
+/* ----- Tables (jeux / joueurs) ----- */
+table{
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+th, td{
+  padding: 14px 12px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+th{
+  color: var(--primary);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  background: rgba(2, 6, 23, .55);
+}
+
+tr:hover td{
+  background: rgba(0,170,255,.08);
+  color: #ffffff;
+}
+
+tbody tr:last-child td{
+  border-bottom: none;
+}
+
+/* ----- Logo images (jeux) ----- */
+.logo-img{
+  width: 56px;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(0,170,255,.35);
+  box-shadow: 0 0 22px rgba(0,170,255,.12);
+  background: rgba(0,0,0,.15);
+  padding: 6px;
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 560px){
+  nav .wrap{ gap: 10px; }
+  .card .body{ padding: 14px; }
+  th, td{ padding: 12px 8px; }
+}
